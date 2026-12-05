@@ -12,14 +12,14 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 
 ## Use
 
-- Hover or use `↑` `↓` (or `1`–`5`) to move through the list; the panel on the right shows the selected site.
+- Hover a site, or use the arrow keys or `1`–`5`. The panel on the right takes that site's colour and shows what it is.
 - Click a site or press `Enter` to open it. `C` copies its link.
-- On phones, tap a site to expand it, then tap *Open*.
+- On phones, tap a site or swipe the coloured panel left and right.
 - The last selected site is remembered in your browser.
 
 ## Adding a site
 
-Add an entry to the `sites` array in `index.html` with `name`, `url`, `type`, `games` and `desc`. Set `wip: true` to mark it as in progress.
+Add an entry to the `sites` array in `index.html` with `name`, `short` (initials), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
 
 ## Hosting
 
