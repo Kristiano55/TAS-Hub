@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAS hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a personal launcher with game energy
+   IDEA a Trackmania route seen from above: each site is a checkpoint on the way to the finish
+   PICTURE a night track ribbon with curbs, start grid, five numbered checkpoint gates and a finish line
+   COLOUR asphalt night ground, checkpoint cyan, curb red and white, finish yellow
+   TYPE Saira 900 italic display + Saira text
+   LAYOUT modest title over a full-width track; checkpoint cards below in two groups; phone stacks */
+:root{color-scheme:dark;--bg:#0b0e13;--road:#1b212b;--panel:#121720;--line:#263040;--ink:#eef2f7;--mute:#9aa6b6;--cp:#19c3ff;--curb:#ff3b3b;--fin:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+h1{font:italic 900 clamp(34px,5vw,52px)/1.05 Saira,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--cp)}
+.lead{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.last{color:var(--mute);font-size:15px;white-space:nowrap}
+.last a{color:var(--fin);font-weight:600;text-decoration:none}
+.last a:hover{text-decoration:underline}
+.trackband{padding-top:8px;padding-bottom:8px}
+.fig{position:relative;height:clamp(240px,34vw,400px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{font-family:Saira,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.gate{cursor:pointer}
+.gate:focus{outline:none}
+.gate .ring{transition:r .2s,stroke-width .2s}
+.gate.on .ring,.gate:hover .ring,.gate:focus-visible .ring{stroke-width:5}
+h2{font:italic 800 clamp(22px,2.4vw,28px)/1.1 Saira,sans-serif;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.group+.group{margin-top:36px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:border-color .2s,transform .2s}
+.card.on,.card:hover{border-color:var(--cp)}
+.card.on{transform:translateY(-2px)}
+.head{display:flex;align-items:center;gap:12px}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--cp);font:italic 900 19px/1 Saira,sans-serif;color:var(--cp)}
+.card h3{margin:0;font:800 21px/1.15 Saira,sans-serif}
+.host{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.card p{margin:0;color:#c9d2de}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:2px 9px;border-radius:999px;background:#1c2431;color:#b8c3d2}
+.badge{font-size:13px;font-weight:600;color:var(--bg);background:var(--fin);padding:1px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--cp);color:#04121a;font:italic 800 17px/1 Saira,sans-serif;text-decoration:none}
+.go:hover{background:#6fdcff}
+.go:focus-visible,.card a:focus-visible{outline:3px solid var(--fin);outline-offset:3px}
+.go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.hint{color:var(--mute);font-size:14px;margin-top:28px}
+kbd{font:600 13px Saira,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--panel)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.fig{height:230px}.last{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.card,.gate .ring{transition:none}.car{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Trackmania <span>TAS</span> hub</h1>
+    <p class="lead">Pick a checkpoint and jump in. My own projects first, then the community sites.</p>
+  </div>
+  <div class="last" id="last"></div>
+</div></header>
+
+<section class="band trackband" aria-label="Site map"><div class="wrap">
+  <div class="fig"><svg id="track" role="group" aria-label="Track with one checkpoint per site"></svg></div>
+</div></section>
+
+<main class="band"><div class="wrap">
+  <section class="group"><h2>My projects</h2><div class="grid" id="own"></div></section>
+  <section class="group"><h2>Community</h2><div class="grid" id="ext"></div></section>
+  <p class="hint">Shortcut: press <kbd>1</kbd> to <kbd>5</kbd> to jump to a checkpoint, then <kbd>Enter</kbd> to open it.</p>
+</div></main>
+
+<footer class="band"><div class="wrap">Personal hub for Trackmania TAS pages. External sites belong to their authors.</div></footer>
+
+<script>
+{
+const sites=[
+ {id:'speedtas',name:'SpeedTAS',url:'https://kristiano55.github.io/SpeedTAS/',own:true,
+  desc:'Standings, results, records and rivalries from the one-hour TAS competition, in TMNF and TM2020.',
+  tags:['Standings','Players','History','Records','Head2Head']},
+ {id:'nadeo',name:'Nadeo TAS',url:'https://kristiano55.github.io/NadeoTAS-Test/',own:true,badge:'Work in progress',
+  desc:'TAS records on official Nadeo tracks, from TrackMania Original to TrackMania², compared with the best real-time runs.',
+  tags:['TASes','Games','TASers','Stats']},
+ {id:'kacky',name:'Kacky Reloaded Project',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',own:true,
+  desc:'All 525 Kacky Reloaded maps (KR1 to KR7) in TM2020, with the human WR side by side with the best TAS.',
+  tags:['Maps','Stats','Videos']},
+ {id:'exchange',name:'TMTAS Exchange',url:'https://tmtas.exchange/',
+  desc:'TAS records, replays, events and tools for TMNF, TMUF and Trackmania 2020.',
+  tags:['Records','Events','TAS of the Day','Tools','Archive']},
+ {id:'tmi',name:'TMInterface',url:'https://donadigo.com/tminterface/',
+  desc:'The official TMInterface site by donadigo: the tool used to make Trackmania TASes, with installation guide and docs.',
+  tags:['Download','Installation','Docs']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>new URL(u).host+new URL(u).pathname.replace(/\/$/,'');
+const card=(s,i)=>`<article class="card" id="c-${s.id}" data-i="${i}">
+ <div class="head"><span class="num" aria-hidden="true">${i+1}</span><div><h3>${esc(s.name)}</h3><span class="host">${esc(host(s.url))}</span></div>${s.badge?`<span class="badge">${esc(s.badge)}</span>`:''}</div>
+ <p>${esc(s.desc)}</p>
+ <ul class="tags">${s.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <a class="go" href="${esc(s.url)}" target="_blank" rel="noopener" data-i="${i}">Open</a>
+</article>`;
+document.getElementById('own').innerHTML=sites.map((s,i)=>s.own?card(s,i):'').join('');
+document.getElementById('ext').innerHTML=sites.map((s,i)=>s.own?'':card(s,i)).join('');
+
+let sel=-1;
+const store={get(){try{return localStorage.getItem('tashub-last')}catch(e){return null}},set(v){try{localStorage.setItem('tashub-last',v)}catch(e){}}};
+const showLast=()=>{const s=sites.find(x=>x.id===store.get());document.getElementById('last').innerHTML=s?`Last visited: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:''};
+showLast();
+const pick=i=>{sel=i;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));document.querySelectorAll('.gate').forEach(g=>g.classList.toggle('on',+g.dataset.i===i))};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){store.set(sites[+a.dataset.i].id);setTimeout(showLast,50)}});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mouseenter',()=>pick(+c.dataset.i));c.addEventListener('focusin',()=>pick(+c.dataset.i))});
+
+const svg=document.getElementById('track');
+const ns='http://www.w3.org/2000/svg';
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<520,m=narrow?28:56,top=H*.2,bot=H*.8,mid=H*.5;
+ const x0=m,x1=W-m,dx=(x1-x0)/6;
+ const d=`M${x0},${mid} C${x0+dx*.8},${mid} ${x0+dx},${top} ${x0+dx*2},${top} S${x0+dx*2.6},${bot} ${x0+dx*3.3},${bot} S${x0+dx*4},${top} ${x0+dx*4.7},${top} S${x0+dx*5.4},${mid} ${x1},${mid}`;
+ const rw=narrow?22:Math.min(40,H*.11);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g=`<defs><pattern id="chk" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="5" fill="#111"/><rect x="5" y="5" width="5" height="5" fill="#111"/></pattern>
+ <linearGradient id="glow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19c3ff" stop-opacity=".18"/><stop offset="1" stop-color="#19c3ff" stop-opacity="0"/></linearGradient></defs>`;
+ g+=`<rect width="${W}" height="${H}" fill="url(#glow)"/>`;
+ for(let k=1;k<6;k++)g+=`<line x1="0" x2="${W}" y1="${H*k/6}" y2="${H*k/6}" stroke="#151b24" stroke-width="1"/>`;
+ g+=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="${rw+10}" transform="translate(0,6)" stroke-linecap="round"/>`;
+ g+=`<path d="${d}" fill="none" stroke="#ff3b3b" stroke-width="${rw+8}" stroke-linecap="butt"/>`;
+ g+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${rw+8}" stroke-dasharray="12 12"/>`;
+ g+=`<path d="${d}" fill="none" stroke="var(--road)" stroke-width="${rw}"/>`;
+ g+=`<path d="${d}" fill="none" stroke="#3a4555" stroke-width="2" stroke-dasharray="14 16"/>`;
+ g+=`<path id="route" d="${d}" fill="none" stroke="none"/>`;
+ svg.innerHTML=g;
+ const p=svg.querySelector('#route'),L=p.getTotalLength();
+ const at=t=>{const a=p.getPointAtLength(L*t),b=p.getPointAtLength(Math.min(L,L*t+1)),c=p.getPointAtLength(Math.max(0,L*t-1));return{x:a.x,y:a.y,ang:Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI}};
+ let o='';
+ const gateAt=(t,w,fill)=>{const q=at(t);return `<g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-4" y="${-w/2-6}" width="8" height="${w+12}" fill="${fill}"/></g>`};
+ o+=gateAt(0.012,rw,'url(#chk)')+gateAt(0.988,rw,'url(#chk)');
+ const s0=at(0),s1=at(1);
+ o+=`<text x="${s0.x}" y="${s0.y-rw/2-14}" text-anchor="start" font-size="14" font-weight="600" fill="#9aa6b6">Start</text>`;
+ o+=`<text x="${s1.x}" y="${s1.y-rw/2-14}" text-anchor="end" font-size="14" font-weight="600" fill="var(--fin)">Finish</text>`;
+ sites.forEach((s,i)=>{
+  const q=at(.14+i*.18),r=narrow?15:Math.max(18,rw*.62),up=q.y>mid;
+  const ly=up?q.y+r+26:q.y-r-14;
+  const label=narrow?'':`<text x="${q.x}" y="${ly}" text-anchor="middle" font-size="15" font-weight="800" fill="#eef2f7">${esc(s.name.replace(/ \(.*\)/,''))}</text>`;
+  o+=`<g class="gate" data-i="${i}" tabindex="0" role="link" aria-label="${esc(s.name)}"><g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-5" y="${-rw/2-10}" width="10" height="${rw+20}" rx="3" fill="#19c3ff" opacity=".85"/></g>
+  <circle class="ring" cx="${q.x}" cy="${q.y}" r="${r}" fill="#0b0e13" stroke="${s.own?'#19c3ff':'#ffd23f'}" stroke-width="3"/>
+  <text x="${q.x}" y="${q.y+r*.36}" text-anchor="middle" font-size="${r*1.05}" font-weight="900" font-style="italic" fill="${s.own?'#19c3ff':'#ffd23f'}" stroke-width="0">${i+1}</text>${label}</g>`;
+ });
+ o+=`<circle class="car" r="${narrow?4:6}" fill="var(--fin)"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+ svg.insertAdjacentHTML('beforeend',o);
+ svg.querySelectorAll('.gate').forEach(gt=>{const i=+gt.dataset.i;
+  gt.addEventListener('mouseenter',()=>pick(i));
+  gt.addEventListener('focus',()=>pick(i));
+  gt.addEventListener('click',()=>{pick(i);document.getElementById('c-'+sites[i].id).scrollIntoView({behavior:'smooth',block:'center'});document.querySelector(`#c-${sites[i].id} .go`).focus({preventScroll:true})});
+  gt.addEventListener('keydown',e=>{if(e.key==='Enter'){gt.dispatchEvent(new Event('click'))}});
+ });
+ if(sel>=0)pick(sel);
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+if(document.fonts)document.fonts.ready.then(draw);
+
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const n=+e.key;
+ if(n>=1&&n<=sites.length){pick(n-1);const c=document.getElementById('c-'+sites[n-1].id);c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('.go').focus({preventScroll:true})}
+});
+}
+</script>
+</body>
+</html>
