@@ -131,12 +131,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     <input class="search" id="q" type="search" placeholder="Search sites, e.g. records, Kacky, TM2020" aria-label="Search sites" autocomplete="off">
     <div class="chips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-f="own" aria-pressed="false">My projects</button>
+      <button class="chip" type="button" data-f="own" aria-pressed="false">My project</button>
       <button class="chip" type="button" data-f="ext" aria-pressed="false">Community</button>
       <button class="chip" type="button" data-f="fav" aria-pressed="false">★ Favourites</button>
     </div>
   </div>
-  <section class="group" id="g-own"><h2>My projects</h2><div class="grid" id="own"></div></section>
+  <section class="group" id="g-own"><h2>My project</h2><div class="grid" id="own"></div></section>
   <section class="group" id="g-ext"><h2>Community</h2><div class="grid" id="ext"></div></section>
   <p class="empty" id="empty" hidden>No site matches. Try another word or clear the filter.</p>
   <p class="hint">Shortcuts: <kbd>/</kbd> search · <kbd>1</kbd> to <kbd>5</kbd> jump to a checkpoint · <kbd>Esc</kbd> clear search. Favourites, visits and your best lap are saved in this browser only.</p>
@@ -150,10 +150,10 @@ const sites=[
  {id:'speedtas',name:'SpeedTAS',url:'https://kristiano55.github.io/SpeedTAS/',own:true,
   desc:'Standings, results, records and rivalries from the one-hour TAS competition, in TMNF and TM2020.',
   tags:['Standings','Players','History','Records','Head2Head']},
- {id:'nadeo',name:'Nadeo TAS',url:'https://kristiano55.github.io/NadeoTAS-Test/',own:true,badge:'Work in progress',
+ {id:'nadeo',name:'Nadeo TAS',url:'https://kristiano55.github.io/NadeoTAS-Test/',badge:'Work in progress',
   desc:'TAS records on official Nadeo tracks, from TrackMania Original to TrackMania², compared with the best real-time runs.',
   tags:['TASes','Games','TASers','Stats']},
- {id:'kacky',name:'Kacky Reloaded Project',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',own:true,
+ {id:'kacky',name:'Kacky Reloaded Project',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',
   desc:'All 525 Kacky Reloaded maps (KR1 to KR7) in TM2020, with the human WR side by side with the best TAS.',
   tags:['Maps','Stats','Videos']},
  {id:'exchange',name:'TMTAS Exchange',url:'https://tmtas.exchange/',
