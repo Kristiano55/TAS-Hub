@@ -8,76 +8,138 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;0,800;1,800;1,900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a personal launcher with game energy
-   IDEA a Trackmania route seen from above: each site is a checkpoint on the way to the finish
-   PICTURE a night track ribbon with curbs, start grid, five numbered checkpoint gates and a finish line
-   COLOUR asphalt night ground, checkpoint cyan, curb red and white, finish yellow
+   IDEA a Trackmania route seen from above: each site is a checkpoint you can actually drive through
+   PICTURE a night track with curbs, start and finish, five checkpoint gates, a drivable car and a race HUD
+   COLOUR asphalt night ground, checkpoint cyan, curb red and white, finish yellow, split green and red
    TYPE Saira 900 italic display + Saira text
-   LAYOUT modest title over a full-width track; checkpoint cards below in two groups; phone stacks */
-:root{color-scheme:dark;--bg:#0b0e13;--road:#1b212b;--panel:#121720;--line:#263040;--ink:#eef2f7;--mute:#9aa6b6;--cp:#19c3ff;--curb:#ff3b3b;--fin:#ffd23f}
+   LAYOUT modest title and search over a full-width track; filter chips and cards below; phone stacks */
+:root{color-scheme:dark;--bg:#0b0e13;--road:#1b212b;--panel:#121720;--line:#263040;--ink:#eef2f7;--mute:#9aa6b6;--cp:#19c3ff;--fin:#ffd23f;--good:#3ee07a;--bad:#ff5a5a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{padding-bottom:8px}
+header.band{padding-bottom:6px}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 h1{font:italic 900 clamp(34px,5vw,52px)/1.05 Saira,sans-serif;letter-spacing:-.02em;margin:0}
 h1 span{color:var(--cp)}
-.lead{margin:6px 0 0;color:var(--mute);max-width:60ch}
-.last{color:var(--mute);font-size:15px;white-space:nowrap}
+.lead{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.last{color:var(--mute);font-size:15px}
 .last a{color:var(--fin);font-weight:600;text-decoration:none}
 .last a:hover{text-decoration:underline}
 .trackband{padding-top:8px;padding-bottom:8px}
-.fig{position:relative;height:clamp(240px,34vw,400px)}
+.fig{position:relative;height:clamp(280px,34vw,420px);border-radius:16px;background:#0d1219;border:1px solid var(--line);overflow:hidden}
+.fig:focus{outline:none}
+.fig:focus-visible{outline:3px solid var(--fin);outline-offset:3px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-svg text{font-family:Saira,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+svg text{font-family:Saira,sans-serif;paint-order:stroke;stroke:#0d1219;stroke-width:5px;stroke-linejoin:round}
 .gate{cursor:pointer}
 .gate:focus{outline:none}
-.gate .ring{transition:r .2s,stroke-width .2s}
-.gate.on .ring,.gate:hover .ring,.gate:focus-visible .ring{stroke-width:5}
+.gate .ring{transition:stroke-width .2s}
+.gate.on .ring,.gate:hover .ring,.gate:focus-visible .ring{stroke-width:6}
+.gate.hit .ring{fill:#12324a}
+.hud{position:absolute;left:14px;top:10px;pointer-events:none;font-variant-numeric:tabular-nums}
+.clock{font:italic 900 clamp(26px,3.4vw,40px)/1 Saira,sans-serif;letter-spacing:-.01em}
+.meta{font-size:14px;color:var(--mute);white-space:nowrap}
+.meta b{color:var(--ink);font-weight:600}
+.split{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:6px 14px;border-radius:10px;background:rgba(11,14,19,.88);border:1px solid var(--line);font:italic 800 17px/1.2 Saira,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+.split.show{opacity:1}
+.split .d{margin-left:8px}
+.good{color:var(--good)}.bad{color:var(--bad)}.neu{color:var(--cp)}
+.trackband .wrap{position:relative}
+.pads{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.pad{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(18,23,32,.92);font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad.gas{background:var(--cp);color:#04121a;border-color:var(--cp);font-style:italic;font-weight:800}
+.pad.held{filter:brightness(1.25)}
+.pad:focus-visible{outline:3px solid var(--fin);outline-offset:2px}
+.keys{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute);max-width:46%}
+.tip{position:absolute;z-index:2;width:min(260px,70%);padding:10px 12px;border-radius:10px;background:#16202c;border:1px solid var(--cp);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .15s}
+.tip.show{opacity:1}
+.tip b{display:block;font-size:16px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+.search{flex:1 1 240px;max-width:360px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Saira,sans-serif}
+.search:focus{outline:2px solid var(--cp);border-color:var(--cp)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--fin);outline-offset:2px}
 h2{font:italic 800 clamp(22px,2.4vw,28px)/1.1 Saira,sans-serif;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .group+.group{margin-top:36px}
-.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:border-color .2s,transform .2s}
+.group[hidden]{display:none}
+.empty{color:var(--mute);padding:24px;border:1px dashed var(--line);border-radius:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:border-color .2s,transform .15s;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .card.on,.card:hover{border-color:var(--cp)}
-.card.on{transform:translateY(-2px)}
+.card.fav{border-color:color-mix(in srgb,var(--fin) 55%,var(--line))}
 .head{display:flex;align-items:center;gap:12px}
 .num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--cp);font:italic 900 19px/1 Saira,sans-serif;color:var(--cp)}
+.card.ext .num{border-color:var(--fin);color:var(--fin)}
 .card h3{margin:0;font:800 21px/1.15 Saira,sans-serif}
 .host{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.star{position:relative;z-index:1;flex:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:22px;line-height:1;color:var(--mute)}
+.star[aria-pressed=true]{color:var(--fin)}
+.star:hover{background:#1c2431}
+.star:focus-visible{outline:3px solid var(--fin)}
 .card p{margin:0;color:#c9d2de}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tags li{font-size:13px;padding:2px 9px;border-radius:999px;background:#1c2431;color:#b8c3d2}
-.badge{font-size:13px;font-weight:600;color:var(--bg);background:var(--fin);padding:1px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
-.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--cp);color:#04121a;font:italic 800 17px/1 Saira,sans-serif;text-decoration:none}
+.badge{font-size:13px;font-weight:600;color:var(--bg);background:var(--fin);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--cp);color:#04121a;font:italic 800 17px/1 Saira,sans-serif;text-decoration:none}
 .go:hover{background:#6fdcff}
-.go:focus-visible,.card a:focus-visible{outline:3px solid var(--fin);outline-offset:3px}
-.go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.go:focus-visible{outline:3px solid var(--fin);outline-offset:3px}
+.visits{font-size:13px;color:var(--mute);white-space:nowrap}
+mark{background:color-mix(in srgb,var(--fin) 40%,transparent);color:inherit;border-radius:3px}
 .hint{color:var(--mute);font-size:14px;margin-top:28px}
 kbd{font:600 13px Saira,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--panel)}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:600px){.fig{height:230px}.last{white-space:normal}}
-@media(prefers-reduced-motion:reduce){.card,.gate .ring{transition:none}.car{display:none}}
+@media(max-width:600px){.fig{height:280px}.pads{position:static;margin-top:10px}.pad{flex:1 1 auto}.pad.gas{flex:2 1 auto}.keys{display:none}.split{font-size:15px;top:56px}}
+@media(prefers-reduced-motion:reduce){.card,.gate .ring,.split,.tip{transition:none}.card{transform:none}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap top">
   <div>
     <h1>Trackmania <span>TAS</span> hub</h1>
-    <p class="lead">Pick a checkpoint and jump in. My own projects first, then the community sites.</p>
+    <p class="lead">Drive the track: every checkpoint is a site. Set a lap, beat your best, then jump in.</p>
   </div>
   <div class="last" id="last"></div>
 </div></header>
 
-<section class="band trackband" aria-label="Site map"><div class="wrap">
-  <div class="fig"><svg id="track" role="group" aria-label="Track with one checkpoint per site"></svg></div>
+<section class="band trackband" aria-label="Track"><div class="wrap">
+  <div class="fig" id="fig" tabindex="0" aria-label="Driveable track. Hold W or the up arrow to drive, S to brake, R to restart, Backspace for last checkpoint, Enter to open the last checkpoint's site.">
+    <svg id="track"></svg>
+    <div class="hud" aria-live="off">
+      <div class="clock" id="clock">0:00.000</div>
+      <div class="meta">CP <b id="cpn">0/5</b> · <b id="spd">0</b> km/h · PB <b id="pb">none</b></div>
+    </div>
+    <div class="split" id="split" role="status"></div>
+    <div class="tip" id="tip"></div>
+    <div class="keys">Click the track, hold <kbd>W</kbd> or <kbd>↑</kbd> to drive · <kbd>S</kbd> brake · <kbd>R</kbd> restart · <kbd>⌫</kbd> last CP · <kbd>Enter</kbd> open</div>
+  </div>
+  <div class="pads">
+    <button class="pad" id="restart" type="button">Restart</button>
+    <button class="pad" id="openbtn" type="button">Open CP</button>
+    <button class="pad gas" id="gas" type="button">Hold to drive</button>
+  </div>
 </div></section>
 
 <main class="band"><div class="wrap">
-  <section class="group"><h2>My projects</h2><div class="grid" id="own"></div></section>
-  <section class="group"><h2>Community</h2><div class="grid" id="ext"></div></section>
-  <p class="hint">Shortcut: press <kbd>1</kbd> to <kbd>5</kbd> to jump to a checkpoint, then <kbd>Enter</kbd> to open it.</p>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Search sites, e.g. records, Kacky, TM2020" aria-label="Search sites" autocomplete="off">
+    <div class="chips" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="own" aria-pressed="false">My projects</button>
+      <button class="chip" type="button" data-f="ext" aria-pressed="false">Community</button>
+      <button class="chip" type="button" data-f="fav" aria-pressed="false">★ Favourites</button>
+    </div>
+  </div>
+  <section class="group" id="g-own"><h2>My projects</h2><div class="grid" id="own"></div></section>
+  <section class="group" id="g-ext"><h2>Community</h2><div class="grid" id="ext"></div></section>
+  <p class="empty" id="empty" hidden>No site matches. Try another word or clear the filter.</p>
+  <p class="hint">Shortcuts: <kbd>/</kbd> search · <kbd>1</kbd> to <kbd>5</kbd> jump to a checkpoint · <kbd>Esc</kbd> clear search. Favourites, visits and your best lap are saved in this browser only.</p>
 </div></main>
 
 <footer class="band"><div class="wrap">Personal hub for Trackmania TAS pages. External sites belong to their authors.</div></footer>
@@ -101,79 +163,164 @@ const sites=[
   desc:'The official TMInterface site by donadigo: the tool used to make Trackmania TASes, with installation guide and docs.',
   tags:['Download','Installation','Docs']}
 ];
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const host=u=>new URL(u).host+new URL(u).pathname.replace(/\/$/,'');
-const card=(s,i)=>`<article class="card" id="c-${s.id}" data-i="${i}">
- <div class="head"><span class="num" aria-hidden="true">${i+1}</span><div><h3>${esc(s.name)}</h3><span class="host">${esc(host(s.url))}</span></div>${s.badge?`<span class="badge">${esc(s.badge)}</span>`:''}</div>
- <p>${esc(s.desc)}</p>
- <ul class="tags">${s.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
- <a class="go" href="${esc(s.url)}" target="_blank" rel="noopener" data-i="${i}">Open</a>
-</article>`;
-document.getElementById('own').innerHTML=sites.map((s,i)=>s.own?card(s,i):'').join('');
-document.getElementById('ext').innerHTML=sites.map((s,i)=>s.own?'':card(s,i)).join('');
+const host=u=>{const x=new URL(u);return x.host+x.pathname.replace(/\/$/,'')};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=load('tashub-favs',[]),visits=load('tashub-visits',{}),pb=load('tashub-pb',null);
+let filter='all',query='',sel=-1;
 
-let sel=-1;
-const store={get(){try{return localStorage.getItem('tashub-last')}catch(e){return null}},set(v){try{localStorage.setItem('tashub-last',v)}catch(e){}}};
-const showLast=()=>{const s=sites.find(x=>x.id===store.get());document.getElementById('last').innerHTML=s?`Last visited: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:''};
-showLast();
+/* cards */
+const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);if(i<0)return e;return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const card=(s,i)=>{const f=favs.includes(s.id),n=visits[s.id]||0;return `<article class="card${s.own?'':' ext'}${f?' fav':''}${i===sel?' on':''}" id="c-${s.id}" data-i="${i}">
+ <div class="head"><span class="num" aria-hidden="true">${i+1}</span><div><h3>${hl(s.name,query)}</h3><span class="host">${esc(host(s.url))}</span></div>
+ <button class="star" type="button" data-star="${s.id}" aria-pressed="${f}" aria-label="${f?'Remove':'Add'} ${esc(s.name)} ${f?'from':'to'} favourites">${f?'★':'☆'}</button></div>
+ ${s.badge?`<div><span class="badge">${esc(s.badge)}</span></div>`:''}
+ <p>${hl(s.desc,query)}</p>
+ <ul class="tags">${s.tags.map(t=>`<li>${hl(t,query)}</li>`).join('')}</ul>
+ <div class="foot"><a class="go" href="${esc(s.url)}" target="_blank" rel="noopener" data-i="${i}">Open</a><span class="visits">${n?`Opened ${n} time${n>1?'s':''}`:'Not opened yet'}</span></div>
+</article>`};
+const match=s=>{
+ if(filter==='own'&&!s.own)return false;
+ if(filter==='ext'&&s.own)return false;
+ if(filter==='fav'&&!favs.includes(s.id))return false;
+ if(!query)return true;
+ return [s.name,s.desc,host(s.url),...s.tags].join(' ').toLowerCase().includes(query);
+};
+const order=list=>list.map((s,i)=>[s,i]).filter(([s])=>match(s)).sort((a,b)=>(favs.includes(b[0].id)-favs.includes(a[0].id))||a[1]-b[1]);
+const render=()=>{
+ const own=order(sites).filter(([s])=>s.own),ext=order(sites).filter(([s])=>!s.own);
+ $('own').innerHTML=own.map(([s,i])=>card(s,i)).join('');
+ $('ext').innerHTML=ext.map(([s,i])=>card(s,i)).join('');
+ $('g-own').hidden=!own.length;$('g-ext').hidden=!ext.length;$('empty').hidden=!!(own.length+ext.length);
+ document.querySelectorAll('.gate').forEach(g=>g.style.opacity=match(sites[+g.dataset.i])?1:.3);
+};
+const showLast=()=>{const s=sites.find(x=>x.id===load('tashub-last',null));$('last').innerHTML=s?`Last visited: <a href="${esc(s.url)}" target="_blank" rel="noopener" data-i="${sites.indexOf(s)}">${esc(s.name)}</a>`:''};
+const visit=i=>{const id=sites[i].id;visits[id]=(visits[id]||0)+1;save('tashub-visits',visits);save('tashub-last',id);setTimeout(()=>{render();showLast()},60)};
 const pick=i=>{sel=i;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));document.querySelectorAll('.gate').forEach(g=>g.classList.toggle('on',+g.dataset.i===i))};
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){store.set(sites[+a.dataset.i].id);setTimeout(showLast,50)}});
-document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mouseenter',()=>pick(+c.dataset.i));c.addEventListener('focusin',()=>pick(+c.dataset.i))});
+const jump=i=>{if(!match(sites[i])){filter='all';query='';$('q').value='';setChip();render()}pick(i);const c=$('c-'+sites[i].id);c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('.go').focus({preventScroll:true})};
+const setChip=()=>document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filter));
 
-const svg=document.getElementById('track');
-const ns='http://www.w3.org/2000/svg';
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-star]');
+ if(st){const id=st.dataset.star;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save('tashub-favs',favs);render();const b=document.querySelector(`[data-star="${id}"]`);if(b)b.focus();return}
+ const a=e.target.closest('a[data-i]');if(a)visit(+a.dataset.i);
+ const ch=e.target.closest('.chip');if(ch){filter=ch.dataset.f;setChip();render()}
+});
+const main=document.querySelector('main');
+main.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(c&&+c.dataset.i!==sel)pick(+c.dataset.i)});
+main.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(c)pick(+c.dataset.i)});
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+main.addEventListener('pointermove',e=>{if(still.matches||e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*6+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*6+'deg')});
+main.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+
+/* track */
+const svg=$('track'),fig=$('fig'),tip=$('tip');
+const GU=sites.map((s,i)=>.14+i*.18);
+let at=null,car=null;
 const draw=()=>{
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const narrow=W<520,m=narrow?28:56,top=H*.2,bot=H*.8,mid=H*.5;
+ const narrow=W<520,m=narrow?30:60,top=H*(narrow?.38:.3),bot=H*(narrow?.86:.76),mid=H*(narrow?.6:.55);
  const x0=m,x1=W-m,dx=(x1-x0)/6;
  const d=`M${x0},${mid} C${x0+dx*.8},${mid} ${x0+dx},${top} ${x0+dx*2},${top} S${x0+dx*2.6},${bot} ${x0+dx*3.3},${bot} S${x0+dx*4},${top} ${x0+dx*4.7},${top} S${x0+dx*5.4},${mid} ${x1},${mid}`;
- const rw=narrow?22:Math.min(40,H*.11);
+ const rw=narrow?22:Math.min(40,H*.1);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let g=`<defs><pattern id="chk" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="5" fill="#111"/><rect x="5" y="5" width="5" height="5" fill="#111"/></pattern>
- <linearGradient id="glow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19c3ff" stop-opacity=".18"/><stop offset="1" stop-color="#19c3ff" stop-opacity="0"/></linearGradient></defs>`;
+ <radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#19c3ff" stop-opacity=".16"/><stop offset="1" stop-color="#19c3ff" stop-opacity="0"/></radialGradient></defs>`;
  g+=`<rect width="${W}" height="${H}" fill="url(#glow)"/>`;
- for(let k=1;k<6;k++)g+=`<line x1="0" x2="${W}" y1="${H*k/6}" y2="${H*k/6}" stroke="#151b24" stroke-width="1"/>`;
+ for(let k=1;k<8;k++)g+=`<line x1="0" x2="${W}" y1="${H*k/8}" y2="${H*k/8}" stroke="#151c26"/>`;
  g+=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="${rw+10}" transform="translate(0,6)" stroke-linecap="round"/>`;
- g+=`<path d="${d}" fill="none" stroke="#ff3b3b" stroke-width="${rw+8}" stroke-linecap="butt"/>`;
+ g+=`<path d="${d}" fill="none" stroke="#ff3b3b" stroke-width="${rw+8}"/>`;
  g+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${rw+8}" stroke-dasharray="12 12"/>`;
  g+=`<path d="${d}" fill="none" stroke="var(--road)" stroke-width="${rw}"/>`;
  g+=`<path d="${d}" fill="none" stroke="#3a4555" stroke-width="2" stroke-dasharray="14 16"/>`;
  g+=`<path id="route" d="${d}" fill="none" stroke="none"/>`;
  svg.innerHTML=g;
  const p=svg.querySelector('#route'),L=p.getTotalLength();
- const at=t=>{const a=p.getPointAtLength(L*t),b=p.getPointAtLength(Math.min(L,L*t+1)),c=p.getPointAtLength(Math.max(0,L*t-1));return{x:a.x,y:a.y,ang:Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI}};
- let o='';
- const gateAt=(t,w,fill)=>{const q=at(t);return `<g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-4" y="${-w/2-6}" width="8" height="${w+12}" fill="${fill}"/></g>`};
- o+=gateAt(0.012,rw,'url(#chk)')+gateAt(0.988,rw,'url(#chk)');
- const s0=at(0),s1=at(1);
- o+=`<text x="${s0.x}" y="${s0.y-rw/2-14}" text-anchor="start" font-size="14" font-weight="600" fill="#9aa6b6">Start</text>`;
- o+=`<text x="${s1.x}" y="${s1.y-rw/2-14}" text-anchor="end" font-size="14" font-weight="600" fill="var(--fin)">Finish</text>`;
+ at=t=>{t=Math.max(0,Math.min(1,t));const a=p.getPointAtLength(L*t),b=p.getPointAtLength(Math.min(L,L*t+1)),c=p.getPointAtLength(Math.max(0,L*t-1));return{x:a.x,y:a.y,ang:Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI}};
+ const bar=(t,w,fill)=>{const q=at(t);return `<g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-4" y="${-w/2-6}" width="8" height="${w+12}" fill="${fill}"/></g>`};
+ let o=bar(.006,rw,'url(#chk)')+bar(.994,rw,'url(#chk)');
+ const s1=at(1);
+ o+=`<text x="${s1.x}" y="${s1.y-rw/2-14}" text-anchor="end" font-size="14" font-weight="600" fill="#ffd23f">Finish</text>`;
  sites.forEach((s,i)=>{
-  const q=at(.14+i*.18),r=narrow?15:Math.max(18,rw*.62),up=q.y>mid;
-  const ly=up?q.y+r+26:q.y-r-14;
-  const label=narrow?'':`<text x="${q.x}" y="${ly}" text-anchor="middle" font-size="15" font-weight="800" fill="#eef2f7">${esc(s.name.replace(/ \(.*\)/,''))}</text>`;
-  o+=`<g class="gate" data-i="${i}" tabindex="0" role="link" aria-label="${esc(s.name)}"><g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-5" y="${-rw/2-10}" width="10" height="${rw+20}" rx="3" fill="#19c3ff" opacity=".85"/></g>
-  <circle class="ring" cx="${q.x}" cy="${q.y}" r="${r}" fill="#0b0e13" stroke="${s.own?'#19c3ff':'#ffd23f'}" stroke-width="3"/>
-  <text x="${q.x}" y="${q.y+r*.36}" text-anchor="middle" font-size="${r*1.05}" font-weight="900" font-style="italic" fill="${s.own?'#19c3ff':'#ffd23f'}" stroke-width="0">${i+1}</text>${label}</g>`;
+  const q=at(GU[i]),r=narrow?15:Math.max(18,rw*.62),below=q.y>mid,col=s.own?'#19c3ff':'#ffd23f';
+  const ly=below?q.y+r+24:q.y-r-12;
+  o+=`<g class="gate" data-i="${i}" tabindex="-1"><g transform="translate(${q.x},${q.y}) rotate(${q.ang})"><rect x="-5" y="${-rw/2-10}" width="10" height="${rw+20}" rx="3" fill="${col}" opacity=".85"/></g>
+  <circle class="ring" cx="${q.x}" cy="${q.y}" r="${r}" fill="#0b0e13" stroke="${col}" stroke-width="3"/>
+  <text x="${q.x}" y="${q.y+r*.36}" text-anchor="middle" font-size="${r*1.05}" font-weight="900" font-style="italic" fill="${col}" stroke-width="0">${i+1}</text>
+  ${narrow?'':`<text x="${q.x}" y="${ly}" text-anchor="middle" font-size="15" font-weight="800" fill="#eef2f7">${esc(s.name)}</text>`}</g>`;
  });
- o+=`<circle class="car" r="${narrow?4:6}" fill="var(--fin)"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+ o+=`<g id="car"><ellipse rx="14" ry="9" fill="#ffd23f" opacity=".18"/><rect x="-11" y="-6" width="22" height="12" rx="4" fill="#ffd23f"/><rect x="1" y="-4.5" width="6" height="9" rx="2" fill="#0b0e13"/><rect x="-11" y="-6" width="4" height="12" rx="1" fill="#ff3b3b"/></g>`;
  svg.insertAdjacentHTML('beforeend',o);
+ car=svg.querySelector('#car');place();
  svg.querySelectorAll('.gate').forEach(gt=>{const i=+gt.dataset.i;
-  gt.addEventListener('mouseenter',()=>pick(i));
-  gt.addEventListener('focus',()=>pick(i));
-  gt.addEventListener('click',()=>{pick(i);document.getElementById('c-'+sites[i].id).scrollIntoView({behavior:'smooth',block:'center'});document.querySelector(`#c-${sites[i].id} .go`).focus({preventScroll:true})});
-  gt.addEventListener('keydown',e=>{if(e.key==='Enter'){gt.dispatchEvent(new Event('click'))}});
+  gt.addEventListener('mouseenter',()=>{pick(i);showTip(i)});
+  gt.addEventListener('mouseleave',()=>tip.classList.remove('show'));
+  gt.addEventListener('click',e=>{e.stopPropagation();jump(i)});
  });
- if(sel>=0)pick(sel);
+ if(sel>=0)pick(sel);markHits();render();
 };
+const showTip=i=>{const q=at(GU[i]),s=sites[i],W=fig.clientWidth;tip.innerHTML=`<b>${i+1}. ${esc(s.name)}</b>${esc(s.desc)}<br><span style="color:var(--cp)">Click to go to the card</span>`;const tw=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(W-tw-8,q.x-tw/2))+'px';tip.style.top=(q.y>fig.clientHeight/2?q.y-tip.offsetHeight-34:q.y+34)+'px';tip.classList.add('show')};
 const ro=new ResizeObserver(draw);ro.observe(svg);
 if(document.fonts)document.fonts.ready.then(draw);
 
+/* driving */
+let held=false,u=0,v=0,gas=false,brk=false,run=false,done=false,t0=0,now=0,cp=0,splits=[],splitTimer=0,last=0;
+const VMAX=.26;
+const fmt=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,x=Math.floor(ms%1000);return `${m}:${String(s).padStart(2,'0')}.${String(x).padStart(3,'0')}`};
+const delta=(a,b)=>{const d=a-b;return `${d<0?'−':'+'}${(Math.abs(d)/1000).toFixed(3)}`};
+const place=()=>{if(car&&at){const q=at(u);car.setAttribute('transform',`translate(${q.x},${q.y}) rotate(${q.ang})`)}};
+const markHits=()=>document.querySelectorAll('.gate').forEach(g=>g.classList.toggle('hit',+g.dataset.i<cp));
+const flash=(html,cls)=>{const s=$('split');s.innerHTML=html;s.className='split show';clearTimeout(splitTimer);splitTimer=setTimeout(()=>s.classList.remove('show'),cls==='keep'?4000:1800)};
+const hud=()=>{$('clock').textContent=fmt(run?now-t0:done?splits[splits.length-1]||0:0);$('cpn').textContent=`${cp}/${sites.length}`;$('spd').textContent=Math.round(v/VMAX*412);$('pb').textContent=pb?fmt(pb.total):'none'};
+const restart=()=>{u=0;v=0;run=false;done=false;cp=0;splits=[];markHits();place();hud();$('split').classList.remove('show')};
+const toLastCp=()=>{if(done)return restart();u=cp?GU[cp-1]:0;v=0;place();hud()};
+const openCp=()=>{const i=cp?cp-1:sel;if(i<0){flash('<span class="neu">Drive through a checkpoint first</span>');return}const a=$('c-'+sites[i].id)?.querySelector('.go');if(a)a.click();else{visit(i);location.href=sites[i].url}};
+const loop=ts=>{
+ const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;now=performance.now();
+ if(!gas)held=false;if(gas&&done&&!held)restart();
+ if(done)v=0;let a=gas&&!done?.34:-.06;if(brk)a=-.9;
+ v=done?0:Math.max(0,Math.min(VMAX,v+a*dt-v*.5*dt));
+ if(v>0&&!run&&!done){run=true;t0=now}
+ if(v>0&&!done){u+=v*dt;
+  while(cp<sites.length&&u>=GU[cp]){const t=now-t0;splits.push(t);const s=sites[cp];pick(cp);
+   const ref=pb&&pb.splits[cp];flash(`CP ${cp+1} · ${esc(s.name)} <span class="d ${ref==null?'neu':t<ref?'good':'bad'}">${ref==null?fmt(t):delta(t,ref)}</span><br><span style="font-size:13px;color:var(--mute);font-style:normal;font-weight:600">Press Enter or Open CP to visit</span>`);
+   cp++;markHits()}
+  if(u>=1){u=1;v=0;run=false;done=true;held=true;const t=now-t0;const best=!pb||t<pb.total;
+   flash(`Finish <span class="d ${pb?best?'good':'bad':'neu'}">${fmt(t)}${pb?' ('+delta(t,pb.total)+')':''}</span>${best?' · New PB!':''}`,'keep');
+   splits.push(t);if(best){pb={total:t,splits:splits.slice(0,sites.length)};save('tashub-pb',pb)}}
+  place()}
+ hud();requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+
+const hold=(el,on,off)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture?.(e.pointerId);el.classList.add('held');on()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>el.addEventListener(n,()=>{el.classList.remove('held');off()}))};
+hold($('gas'),()=>gas=true,()=>gas=false);
+$('gas').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();gas=true}});
+$('gas').addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')gas=false});
+$('restart').addEventListener('click',restart);
+$('openbtn').addEventListener('click',openCp);
+fig.addEventListener('click',e=>{if(!e.target.closest('button'))fig.focus({preventScroll:true})});
+fig.addEventListener('blur',()=>{gas=false;brk=false});
+
+const drive=k=>['w','W','ArrowUp',' '].includes(k)?'gas':['s','S','ArrowDown'].includes(k)?'brk':null;
 document.addEventListener('keydown',e=>{
- if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
- const n=+e.key;
- if(n>=1&&n<=sites.length){pick(n-1);const c=document.getElementById('c-'+sites[n-1].id);c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('.go').focus({preventScroll:true})}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const typing=e.target.closest('input,textarea');
+ if(typing){if(e.key==='Escape'){e.target.value='';query='';render();e.target.blur()}return}
+ const onTrack=document.activeElement===fig,k=drive(e.key);
+ if(k&&(onTrack||e.key==='w'||e.key==='W'||e.key==='s'||e.key==='S')){if(onTrack)e.preventDefault();if(k==='gas')gas=true;else brk=true;return}
+ if(onTrack&&(e.key==='r'||e.key==='R'||e.key==='Delete')){e.preventDefault();restart();return}
+ if(onTrack&&e.key==='Backspace'){e.preventDefault();toLastCp();return}
+ if(onTrack&&e.key==='Enter'){e.preventDefault();openCp();return}
+ if(e.key==='/'){e.preventDefault();$('q').focus();return}
+ const n=+e.key;if(n>=1&&n<=sites.length)jump(n-1);
 });
+document.addEventListener('keyup',e=>{const k=drive(e.key);if(k==='gas')gas=false;if(k==='brk')brk=false});
+window.addEventListener('blur',()=>{gas=false;brk=false});
+
+showLast();render();hud();
 }
 </script>
 </body>

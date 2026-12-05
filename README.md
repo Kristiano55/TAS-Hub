@@ -14,8 +14,13 @@ A single-page launcher for Trackmania TAS sites. The top of the page is a night 
 
 ## Features
 
-- Keyboard shortcuts: press `1` to `5` to jump to a checkpoint, then `Enter` to open it.
-- Remembers the last site you opened (stored in your browser only).
+- **Drive the track.** Click the track and hold `W` / `↑` (or the *Hold to drive* button on mobile). `S` brakes, `R` restarts, `Backspace` respawns at the last checkpoint.
+- **Checkpoint splits and PB.** Each checkpoint shows your split against your personal best in green or red, like in Trackmania. Your best lap is saved.
+- **Open from the track.** Press `Enter` or *Open CP* to open the site of the last checkpoint you passed. Hover a gate for a preview, click it to jump to its card.
+- **Search and filters.** Search names, descriptions and tags (`/` to focus, `Esc` to clear). Filter by My projects, Community or Favourites.
+- **Favourites and visits.** Star a site to pin it to the top. Each card shows how many times you opened it, and the header shows your last visit.
+- Number keys `1` to `5` jump to a checkpoint's card.
+- Favourites, visit counts and your PB are stored in your browser only (localStorage).
 - Works on desktop and mobile; no build step, no dependencies besides Google Fonts.
 
 ## Adding a site
