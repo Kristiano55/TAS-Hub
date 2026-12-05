@@ -8,177 +8,182 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday launcher: confident, quiet, quick
-   IDEA a printed poster series: one flat colour sheet per site, the menu is the index beside it
-   PICTURE the colour sheet, with the site's initials set huge and cropped, changing as you move
-   COLOUR white / near-black page; each site owns one flat colour that floods the sheet
-   TYPE Archivo expanded 800-900 for names and initials + Archivo text
-   LAYOUT laptop: index left, sheet right to the screen edge, one screen tall; phone: sheet on top, index below */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--thin:light-dark(#e3e3e3,#262626);--c:#1d3cff;--on:#fff}
+   IDEA a poster series with its index: one flat colour sheet per site, the grouped index beside it
+   PICTURE the colour sheet with the community's Discord icon, name and actions; stays on screen while you browse
+   COLOUR white / near-black page; each site owns one flat colour that floods the sheet and tints its row
+   TYPE Archivo expanded 800-900 for names + Archivo text
+   LAYOUT laptop: grouped index left (scrolls), sheet right (sticky, one screen); phone: sheet on top, index below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--soft:light-dark(#4a4a4a,#b8b8b8);--thin:light-dark(#e6e6e6,#242424);--c:#1d3cff;--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
+html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:'head sheet' 'list sheet';min-height:100svh}
-.head{grid-area:head;padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px) 0 max(5vw,16px)}
-.side{grid-area:list;display:flex;flex-direction:column;padding:0 clamp(20px,4vw,56px) 24px max(5vw,16px)}
-h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(32px,3.6vw,48px);line-height:1.02;letter-spacing:-.025em}
-.sub{margin:8px 0 0;color:var(--mute);max-width:36ch}
-.menu{list-style:none;margin:clamp(28px,5vh,56px) 0 0;padding:0;border-top:2px solid var(--ink)}
-.menu li{border-bottom:1px solid var(--thin)}
-.item{position:relative;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:10px;width:100%;padding:clamp(12px,1.9vh,20px) 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.item::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--c);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.side{padding:clamp(24px,4vw,56px) clamp(20px,3.5vw,48px) 28px max(5vw,16px)}
+h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(32px,3.4vw,46px);line-height:1.02;letter-spacing:-.025em}
+.sub{margin:8px 0 0;color:var(--mute);max-width:38ch}
+.grp{margin:clamp(24px,4vh,40px) 0 0}
+.grp h2{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.grp ol{list-style:none;margin:0;padding:0}
+.item{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:10px 12px 10px 8px;margin:2px 0;border:0;border-radius:10px;background:transparent;color:var(--soft);font:inherit;text-align:left;cursor:pointer;transition:background-color .25s,color .2s}
+.item:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.item.on{background:color-mix(in srgb,var(--sc) 14%,var(--bg));color:var(--ink)}
 .item:focus{outline:none}
-.n{font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.nm{font-weight:800;font-stretch:112%;font-size:clamp(22px,2.3vw,30px);line-height:1.08;letter-spacing:-.015em;opacity:.32;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.tag{font-size:13px;color:var(--mute);white-space:nowrap;opacity:0;transition:opacity .25s}
-.menu:hover .nm{opacity:.32}
-.item:hover .nm,li.on .nm{opacity:1}
-li.on .nm{transform:translateX(6px)}
-li.on .tag{opacity:1}
-li.on .item::before{width:100%}
-.foot{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:var(--mute)}
+.item:focus-visible{box-shadow:0 0 0 2px var(--sc)}
+.av{position:relative;width:40px;height:40px;border-radius:50%;background:var(--sc);color:var(--so);display:grid;place-items:center;font-weight:800;font-size:13px;overflow:hidden;transition:box-shadow .25s}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item.on .av{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--sc)}
+.nm{font-weight:800;font-stretch:112%;font-size:clamp(19px,1.9vw,24px);line-height:1.12;letter-spacing:-.01em}
+.wip{font-size:12px;font-weight:600;font-stretch:100%;color:var(--mute);margin-left:6px;white-space:nowrap}
+.meta{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.foot{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;color:var(--mute)}
 kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--thin);border-radius:3px;padding:0 5px;color:var(--ink)}
-.sheet{grid-area:sheet;position:relative;overflow:hidden;background:var(--c);color:var(--on);transition:background-color .45s ease,color .45s ease;display:flex;flex-direction:column;padding:clamp(24px,4vw,56px);min-height:100svh;touch-action:pan-y}
-.glyph{position:absolute;right:-.06em;bottom:-.2em;font-weight:900;font-stretch:125%;font-size:clamp(220px,30vw,460px);line-height:.8;letter-spacing:-.05em;color:currentColor;opacity:.13;pointer-events:none;white-space:nowrap;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.glyph.out,.logo.out{transform:translateY(18%);opacity:0}
-.logo{position:relative;display:block;margin-top:clamp(24px,5vh,48px);width:clamp(120px,16vw,220px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--on),0 18px 40px rgba(0,0,0,.28);pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.logo[hidden]{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
-.ticks{display:flex;gap:6px}
-.tick{width:28px;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
-.tick::after{content:"";width:22px;height:3px;background:currentColor;opacity:.35;transition:opacity .2s,width .3s}
-.tick[aria-current=true]::after{opacity:1;width:28px}
-.tick:focus-visible{outline:2px solid currentColor}
-.body{position:relative;margin-top:auto;padding-top:28px;max-width:560px}
+.sheet{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--c);color:var(--on);transition:background-color .45s ease,color .45s ease;display:flex;flex-direction:column;padding:clamp(22px,3.5vw,48px);touch-action:pan-y}
+.glyph{position:absolute;right:-.06em;bottom:-.2em;font-weight:900;font-stretch:125%;font-size:clamp(220px,30vw,440px);line-height:.8;letter-spacing:-.05em;opacity:.13;pointer-events:none;white-space:nowrap;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.glyph.out{transform:translateY(18%);opacity:0}
+.top{display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.ticks{display:flex;gap:4px;margin-left:auto}
+.tick{width:24px;height:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.tick::after{content:"";width:18px;height:3px;border-radius:2px;background:currentColor;opacity:.35;transition:opacity .2s,width .3s}
+.tick[aria-current=true]::after{opacity:1;width:24px}
+.tick:focus-visible,.nav:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.nav{width:40px;height:40px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:50%;background:none;color:inherit;font:700 17px Archivo,sans-serif;cursor:pointer}
+.nav:hover{border-color:currentColor}
+.body{position:relative;margin-top:auto;max-width:600px}
 .body.in>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.body.in>*:nth-child(2){animation-delay:.04s}.body.in>*:nth-child(3){animation-delay:.08s}.body.in>*:nth-child(4){animation-delay:.12s}.body.in>*:nth-child(5){animation-delay:.16s}
+.body.in>*:nth-child(2){animation-delay:.03s}.body.in>*:nth-child(3){animation-delay:.06s}.body.in>*:nth-child(4){animation-delay:.09s}.body.in>*:nth-child(5){animation-delay:.12s}.body.in>*:nth-child(6){animation-delay:.15s}.body.in>*:nth-child(7){animation-delay:.18s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logo{display:block;width:clamp(96px,12vw,168px);aspect-ratio:1;border-radius:50%;object-fit:cover;margin-bottom:clamp(16px,3vh,28px);box-shadow:0 0 0 5px var(--on),0 16px 36px rgba(0,0,0,.28)}
 .kind{font-weight:700;font-size:14px}
-.title{margin:8px 0 6px;font-weight:900;font-stretch:118%;font-size:clamp(38px,5.2vw,72px);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.title{margin:6px 0 6px;font-weight:900;font-stretch:118%;font-size:clamp(38px,4.8vw,68px);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.title.long{font-size:clamp(32px,3.6vw,52px)}
 .host{font-size:15px;opacity:.8;overflow-wrap:anywhere}
-.desc{margin:22px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:40ch}
-.games{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.desc{margin:18px 0 0;font-size:clamp(17px,1.4vw,19px);line-height:1.45;max-width:44ch}
+.games{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .games li{font-size:14px;font-weight:600;padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;white-space:nowrap}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
-.open{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;background:var(--on);color:var(--c);font-weight:800;font-size:18px;text-decoration:none;border-radius:999px;transition:transform .2s,background-color .45s,color .45s}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.open{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;background:var(--on);color:var(--c);font-weight:800;font-size:17px;text-decoration:none;border-radius:999px;transition:transform .2s,background-color .45s,color .45s}
 .open:hover{transform:translateY(-2px)}
 .open span{transition:transform .2s}
 .open:hover span{transform:translate(3px,-3px)}
-.ghost{min-height:56px;padding:0 20px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 15px Archivo,sans-serif;cursor:pointer}
-.dc{display:inline-flex;align-items:center;text-decoration:none}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 20px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer}
 .ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-.open:focus-visible,.ghost:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-.step{display:flex;gap:6px;margin-left:auto}
-.step .ghost{width:56px;padding:0;font-size:20px}
+.ghost svg{width:20px;height:20px;fill:currentColor}
+.link{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.link:hover{opacity:1}
+.open:focus-visible,.ghost:focus-visible,.link:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+@media(max-height:700px) and (min-width:761px){.logo{width:88px}.desc{margin-top:10px}.games{margin-top:10px}.acts{margin-top:16px}}
 @media(max-width:760px){
- .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:'head' 'sheet' 'list';min-height:0}
- .head{padding:24px 16px 20px}
- .side{padding:8px 16px 24px}
- .sheet{order:1;min-height:auto;padding:22px 16px 26px}
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{order:2;padding:8px 16px 24px}
+ .head{order:0}
+ .sheet{order:1;position:relative;height:auto;padding:20px 16px 24px}
+ .logo{width:84px;margin-bottom:14px;box-shadow:0 0 0 4px var(--on)}
  .glyph{font-size:200px}
- .logo{position:absolute;margin:0;top:52px;right:16px;width:92px;box-shadow:0 0 0 4px var(--on)}
- .sheet.has-logo .kind,.sheet.has-logo .title{padding-right:104px}
- .title{font-size:40px}
- .menu{margin-top:8px}
- .step{margin-left:0}
- .foot kbd,.foot .k{display:none}
+ .title,.title.long{font-size:clamp(32px,9vw,40px)}
+ .ticks{display:none}
+ .top .nav[data-d='-1']{margin-left:auto}
+ .foot .k{display:none}
 }
+.head{padding:clamp(24px,4vw,56px) 16px 0 max(5vw,16px)}
+@media(min-width:761px){.head{display:none}}
+@media(max-width:760px){.side>h1,.side>.sub{display:none}.head{padding:22px 16px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="head">
+  <header class="head"><h1>Trackmania TAS hub</h1><p class="sub">Records, tools and competitions for tool-assisted speedruns.</p></header>
+  <nav class="side" aria-label="Sites">
     <h1>Trackmania TAS hub</h1>
     <p class="sub">Records, tools and competitions for tool-assisted speedruns.</p>
-  </header>
-  <nav class="side" aria-label="Sites">
-    <ol class="menu" id="menu"></ol>
-    <div class="foot"><span class="k"><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>1</kbd>–<kbd>7</kbd> choose · <kbd>Enter</kbd> open · <kbd>C</kbd> copy link</span><span>Each site belongs to its authors.</span></div>
+    <div id="menu"></div>
+    <div class="foot"><span class="k"><kbd>↑</kbd> <kbd>↓</kbd> choose · <kbd>Enter</kbd> open · <kbd>D</kbd> Discord · <kbd>C</kbd> copy link</span><span>Each site belongs to its authors.</span></div>
   </nav>
   <section class="sheet" id="sheet" aria-live="polite">
     <div class="glyph" id="glyph" aria-hidden="true"></div>
-    <div class="top"><span id="count"></span><div class="ticks" id="ticks" role="group" aria-label="Go to site"></div></div>
-    <img class="logo out" id="logo" alt="" aria-hidden="true" hidden>
+    <div class="top"><span id="count"></span><div class="ticks" id="ticks" role="group" aria-label="Go to site"></div>
+      <button class="nav" type="button" data-d="-1" aria-label="Previous site">↑</button><button class="nav" type="button" data-d="1" aria-label="Next site">↓</button></div>
     <div class="body" id="body"></div>
   </section>
 </div>
 <script>
 {
 const sites=[
- {name:'TMTAS Exchange',short:'TX',url:'https://tmtas.exchange/',discord:'XPg7f2jRPw',logo:'https://cdn.discordapp.com/icons/1305818812196589588/3fcd42f0f426e7271753a7fcf90a6eea.png?size=512',kind:'Records, events and tools',games:['TMNF','TMUF','TM2020'],c:'#1d3cff',on:'#fff',
+ {name:'TMTAS Exchange',group:'Records and events',short:'TX',url:'https://tmtas.exchange/',discord:'XPg7f2jRPw',logo:'https://cdn.discordapp.com/icons/1305818812196589588/3fcd42f0f426e7271753a7fcf90a6eea.png?size=512',kind:'Records, events and tools',games:['TMNF','TMUF','TM2020'],c:'#1d3cff',on:'#fff',
   desc:'TAS records, replays and events, including the TAS World Cup and TAS of the Day, plus tools, an archive and an API.'},
- {name:'TMInterface',short:'TMI',url:'https://donadigo.com/tminterface/',discord:'tD4rarRYpj',logo:'https://cdn.discordapp.com/icons/847108820479770686/a_9487444ff917832a8bb82d83ddfcae7d.png?size=512',kind:'Tool',games:['TMNF','TMUF'],c:'#111317',on:'#f2f2f2',
+ {name:'TMInterface',group:'Tools',short:'TMI',url:'https://donadigo.com/tminterface/',discord:'tD4rarRYpj',logo:'https://cdn.discordapp.com/icons/847108820479770686/a_9487444ff917832a8bb82d83ddfcae7d.png?size=512',kind:'Tool',games:['TMNF','TMUF'],c:'#111317',on:'#f2f2f2',
   desc:'The tool used to make Trackmania TASes, by donadigo. Download, installation guide and documentation.'},
- {name:'ForeverTAS',short:'FT',url:'https://github.com/Skycrafter-dev/ForeverTAS',discord:'Be8DEqdw7F',logo:'https://cdn.discordapp.com/icons/1529964179660869763/504fc7b5f1061380180e09ce1bf9dd28.png?size=512',kind:'Tool · alpha',games:['TMNF','TMUF'],c:'#5b2ee6',on:'#fff',
+ {name:'ForeverTAS',group:'Tools',short:'FT',url:'https://github.com/Skycrafter-dev/ForeverTAS',discord:'Be8DEqdw7F',logo:'https://cdn.discordapp.com/icons/1529964179660869763/504fc7b5f1061380180e09ce1bf9dd28.png?size=512',kind:'Tool · alpha',games:['TMNF','TMUF'],c:'#5b2ee6',on:'#fff',
   desc:'A community TAS tool for TrackMania Forever, maintained by Skycrafter. Runs on Windows and Linux, with GPU-powered search.'},
- {name:'TICK',short:'TK',url:'https://tmtas.exchange/tas-tools',discord:'J7wxWBAzab',logo:'https://cdn.discordapp.com/icons/1526680508421898310/1ffc680f0afb1a5b28f34b32cda4e288.png?size=512',kind:'Tool',games:['TM2020'],c:'#00b3d6',on:'#041418',
+ {name:'TICK',group:'Tools',short:'TK',url:'https://tmtas.exchange/tas-tools',discord:'J7wxWBAzab',logo:'https://cdn.discordapp.com/icons/1526680508421898310/1ffc680f0afb1a5b28f34b32cda4e288.png?size=512',kind:'Tool',games:['TM2020'],c:'#00b3d6',on:'#041418',
   desc:'A native TAS tool for Trackmania 2020 with save states, input editing, bruteforce and revision history. Downloads are on the TMTAS Exchange tools page.'},
- {name:'SpeedTAS',short:'ST',url:'https://kristiano55.github.io/SpeedTAS/',discord:'CCPP9FRHdx',logo:'https://cdn.discordapp.com/icons/1255253099635933194/1b4ddb33c949ccac86804558399ef795.png?size=512',kind:'Competition',games:['TMNF','TM2020'],c:'#e4002b',on:'#fff',
+ {name:'SpeedTAS',group:'Competitions',short:'ST',url:'https://kristiano55.github.io/SpeedTAS/',discord:'CCPP9FRHdx',logo:'https://cdn.discordapp.com/icons/1255253099635933194/1b4ddb33c949ccac86804558399ef795.png?size=512',kind:'Competition',games:['TMNF','TM2020'],c:'#e4002b',on:'#fff',
   desc:'Standings, results, records and head-to-head stats for the one-hour TAS competition.'},
- {name:'Nadeo TAS',short:'NT',url:'https://kristiano55.github.io/NadeoTAS-Test/',kind:'Records · in progress',games:['TrackMania Original to TrackMania²'],c:'#ffb400',on:'#111',
+ {name:'Nadeo TAS',group:'Records and events',short:'NT',url:'https://kristiano55.github.io/NadeoTAS-Test/',kind:'Records · in progress',games:['TrackMania Original to TrackMania²'],gs:'TMO to TM²',c:'#ffb400',on:'#111',
   desc:'TAS records on official Nadeo tracks, compared with the best real-time runs.'},
- {name:'Kacky Reloaded Project',short:'KR',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',discord:'VQ8gWQsDye',logo:'https://cdn.discordapp.com/icons/861945271285973012/efe55df780b21bcd8864242757d5f200.png?size=512',kind:'Records',games:['TM2020'],c:'#00a37a',on:'#04140f',
+ {name:'Kacky Reloaded Project',group:'Records and events',short:'KR',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',discord:'VQ8gWQsDye',logo:'https://cdn.discordapp.com/icons/861945271285973012/efe55df780b21bcd8864242757d5f200.png?size=512',kind:'Records',games:['TM2020'],c:'#00a37a',on:'#04140f',
   desc:'All 525 Kacky Reloaded maps (KR1 to KR7), with the human world record next to the best TAS.'}
 ];
+const order=['Records and events','Tools','Competitions'];
+sites.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const host=u=>{const x=new URL(u);return x.host+x.pathname.replace(/\/$/,'')};
 const pad=n=>String(n).padStart(2,'0');
-const logo=$('logo');
-const root=document.documentElement,menu=$('menu'),sheet=$('sheet'),body=$('body'),glyph=$('glyph');
-let cur=-1,start=0;try{start=Math.min(sites.length-1,Math.max(0,+localStorage.getItem('tashub-sel')||0))}catch(e){}
+const dcIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.6A17 17 0 0 0 15.4 4.3l-.5 1.1a15.7 15.7 0 0 0-5.8 0l-.5-1.1a17 17 0 0 0-4.2 1.3C1.7 9.6 1 13.5 1.3 17.3a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.1 12.1 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.5 15c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>';
+const root=document.documentElement,sheet=$('sheet'),body=$('body'),glyph=$('glyph');
+let cur=-1,start=0;try{start=Math.min(sites.length-1,Math.max(0,+localStorage.getItem('tashub-sel2')||0))}catch(e){}
 
-menu.innerHTML=sites.map((s,i)=>`<li data-i="${i}"><button class="item" type="button" data-i="${i}" aria-describedby="sheet">
- <span class="n">${pad(i+1)}</span><span class="nm">${esc(s.name)}</span><span class="tag">${esc(s.kind.split(' · ')[0])}</span></button></li>`).join('');
+$('menu').innerHTML=order.map(g=>{const list=sites.map((s,i)=>[s,i]).filter(([s])=>s.group===g);return `<section class="grp"><h2><span>${esc(g)}</span><span>${list.length}</span></h2><ol>${list.map(([s,i])=>`<li><button class="item" type="button" data-i="${i}" style="--sc:${s.c};--so:${s.on}">
+ <span class="av" aria-hidden="true">${esc(s.short)}${s.logo?`<img src="${esc(s.logo.replace('size=512','size=96'))}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>
+ <span class="nm">${esc(s.name)}${/progress/.test(s.kind)?'<span class="wip">in progress</span>':''}</span>
+ <span class="meta">${esc(s.gs||(s.games.length>2?s.games[0]+' +'+(s.games.length-1):s.games.join(', ')))}</span></button></li>`).join('')}</ol></section>`}).join('');
 $('ticks').innerHTML=sites.map((s,i)=>`<button class="tick" type="button" data-i="${i}" aria-label="${esc(s.name)}"></button>`).join('');
-const rows=[...menu.children],ticks=[...$('ticks').children];
+const items=[...document.querySelectorAll('.item')],ticks=[...$('ticks').children];
+const itemFor=i=>items.find(b=>+b.dataset.i===i);
 
 const render=s=>{
  body.classList.remove('in');void body.offsetWidth;
- body.innerHTML=`<div class="kind">${esc(s.kind)}</div>
- <h2 class="title">${esc(s.name)}</h2>
+ body.innerHTML=`${s.logo?`<img class="logo" src="${esc(s.logo)}" alt="" aria-hidden="true">`:''}
+ <div class="kind">${esc(s.kind)}</div>
+ <h2 class="title${s.name.length>14?' long':''}">${esc(s.name)}</h2>
  <div class="host">${esc(host(s.url))}</div>
  <p class="desc">${esc(s.desc)}</p>
  <ul class="games" aria-label="Games">${s.games.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
  <div class="acts"><a class="open" id="open" href="${esc(s.url)}" target="_blank" rel="noopener">Open site <span aria-hidden="true">↗</span></a>
- ${s.discord?`<a class="ghost dc" href="https://discord.gg/${esc(s.discord)}" target="_blank" rel="noopener">Join Discord</a>`:''}
- <button class="ghost" type="button" id="copy">Copy link</button>
- <div class="step"><button class="ghost" type="button" data-d="-1" aria-label="Previous site">↑</button><button class="ghost" type="button" data-d="1" aria-label="Next site">↓</button></div></div>`;
+ ${s.discord?`<a class="ghost" id="dc" href="https://discord.gg/${esc(s.discord)}" target="_blank" rel="noopener">${dcIcon}Join Discord</a>`:''}
+ <button class="link" type="button" id="copy">Copy link</button></div>`;
+ const lg=body.querySelector('.logo');
+ glyph.classList.add('out');
+ const showGlyph=()=>setTimeout(()=>{if(sites[cur]===s){glyph.textContent=s.short;glyph.classList.remove('out')}},180);
+ if(lg)lg.addEventListener('error',()=>{lg.remove();showGlyph()});else showGlyph();
  body.classList.add('in');
- glyph.classList.add('out');logo.classList.add('out');
- setTimeout(()=>{
-  sheet.classList.toggle('has-logo',!!s.logo);
-  const showGlyph=()=>{sheet.classList.remove('has-logo');logo.hidden=true;glyph.textContent=s.short;glyph.classList.remove('out')};
-  if(!s.logo){showGlyph();return}
-  logo.onload=()=>{if(sites[cur]===s){logo.hidden=false;requestAnimationFrame(()=>logo.classList.remove('out'))}};
-  logo.onerror=()=>{if(sites[cur]===s)showGlyph()};
-  glyph.textContent='';logo.src=s.logo;
- },180);
 };
 const select=(i,focus)=>{
  i=(i+sites.length)%sites.length;
  if(i!==cur){cur=i;const s=sites[i];
   root.style.setProperty('--c',s.c);root.style.setProperty('--on',s.on);
-  rows.forEach((r,k)=>r.classList.toggle('on',k===i));
+  items.forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-current',on)});
   ticks.forEach((t,k)=>t.setAttribute('aria-current',k===i));
   $('count').textContent=`${pad(i+1)} / ${pad(sites.length)}`;
   render(s);
-  try{localStorage.setItem('tashub-sel',i)}catch(e){}
+  try{localStorage.setItem('tashub-sel2',i)}catch(e){}
  }
- if(focus)rows[cur].querySelector('.item').focus({preventScroll:!narrow()});
+ if(focus)itemFor(cur).focus({preventScroll:!narrow()});
 };
 const narrow=()=>matchMedia('(max-width:760px)').matches;
-const open=()=>{const a=$('open');if(a)a.click()};
+const click=id=>{const a=$(id);if(a)a.click()};
 const copy=()=>{const b=$('copy');if(!b)return;const done=t=>{b.textContent=t;setTimeout(()=>{if(b.isConnected)b.textContent='Copy link'},1400)};
  try{navigator.clipboard.writeText(sites[cur].url).then(()=>done('Copied'),()=>done('Copy failed'))}catch(e){done('Copy failed')}};
 
+const menu=$('menu');
 menu.addEventListener('mouseover',e=>{const b=e.target.closest('.item');if(b&&!narrow())select(+b.dataset.i)});
 menu.addEventListener('focusin',e=>{const b=e.target.closest('.item');if(b)select(+b.dataset.i)});
-menu.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;
- if(narrow()){select(+b.dataset.i);sheet.scrollIntoView({behavior:'smooth',block:'start'})}else{select(+b.dataset.i);open()}});
+menu.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;select(+b.dataset.i);
+ if(narrow())sheet.scrollIntoView({behavior:'smooth',block:'start'});else click('open')});
 $('ticks').addEventListener('click',e=>{const t=e.target.closest('.tick');if(t)select(+t.dataset.i)});
-body.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)select(cur+ +d.dataset.d);if(e.target.closest('#copy'))copy()});
+sheet.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)select(cur+ +d.dataset.d);if(e.target.closest('#copy'))copy()});
 
 let sx=null,sy=0;
 sheet.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){sx=e.clientX;sy=e.clientY}});
@@ -191,7 +196,8 @@ document.addEventListener('keydown',e=>{
  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='k'){e.preventDefault();select(cur-1,true)}
  else if(k==='Home'){e.preventDefault();select(0,true)}
  else if(k==='End'){e.preventDefault();select(sites.length-1,true)}
- else if(k==='Enter'&&e.target.closest('.item')){e.preventDefault();open()}
+ else if(k==='Enter'&&e.target.closest('.item')){e.preventDefault();click('open')}
+ else if(k==='d'||k==='D')click('dc');
  else if(k==='c'||k==='C')copy();
  else{const n=+k;if(n>=1&&n<=sites.length)select(n-1,true)}
 });

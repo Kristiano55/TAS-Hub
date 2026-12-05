@@ -14,14 +14,14 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 
 ## Use
 
-- Hover a site, or use the arrow keys or `1`–`7`. The panel on the right takes that site's colour and shows what it is.
-- Click a site or press `Enter` to open it. `C` copies its link.
-- On phones, tap a site or swipe the coloured panel left and right.
-- The last selected site is remembered in your browser.
+- Sites are grouped into Records and events, Tools and Competitions. Each row shows the community's Discord icon and the games it covers.
+- Hover a row, or use the arrow keys or `1`–`7`. The coloured panel on the right stays on screen and shows the selected site.
+- Click a row or press `Enter` to open the site. `D` opens its Discord, `C` copies the link.
+- On phones, tap a row to show it in the panel, or swipe the panel left and right.
 
 ## Adding a site
 
-Add an entry to the `sites` array in `index.html` with `name`, `short` (initials, shown when there is no logo), `logo` (Discord server icon URL, optional), `discord` (invite code, optional), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
+Add an entry to the `sites` array in `index.html` with `name`, `short` (initials, shown when there is no logo), `logo` (Discord server icon URL, optional), `discord` (invite code, optional), `group` (Records and events, Tools or Competitions), `gs` (short games label for the list, optional), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
 
 ## Hosting
 
