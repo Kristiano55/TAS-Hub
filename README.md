@@ -9,7 +9,7 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 | ForeverTAS | https://github.com/Skycrafter-dev/ForeverTAS | Tool | https://discord.gg/Be8DEqdw7F |
 | TICK | https://tmtas.exchange/tas-tools | Tool | https://discord.gg/J7wxWBAzab |
 | SpeedTAS | https://kristiano55.github.io/SpeedTAS/ | Competition | https://discord.gg/CCPP9FRHdx |
-| Nadeo TAS (in progress) | https://kristiano55.github.io/NadeoTAS-Test/ | Records | https://discord.gg/tD4rarRYpj (TMInterface) |
+| Nadeo TAS (in progress) | https://kristiano55.github.io/NadeoTAS/ | Records | https://discord.gg/tD4rarRYpj (TMInterface) |
 | TASmania | https://discord.gg/QJApGav5pN | Competition | same |
 | Kacky Reloaded Project | https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats | Records | https://discord.gg/VQ8gWQsDye |
 
