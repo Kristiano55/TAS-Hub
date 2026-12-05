@@ -12,13 +12,14 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 
 ## Use
 
-- Search by name, description, game or type.
-- Filter by type (Records, Events, Tools, Competitions).
-- Keyboard: `/` search, `↑` `↓` move, `Enter` open, `Esc` clear.
+- Hover or use `↑` `↓` (or `1`–`5`) to move through the list; the panel on the right shows the selected site.
+- Click a site or press `Enter` to open it. `C` copies its link.
+- On phones, tap a site to expand it, then tap *Open*.
+- The last selected site is remembered in your browser.
 
 ## Adding a site
 
-Add an entry to the `sites` array in `index.html` with `name`, `url`, `type` (array), `games` and `desc`. Set `wip: true` to mark it as in progress. New types appear as filter buttons automatically.
+Add an entry to the `sites` array in `index.html` with `name`, `url`, `type`, `games` and `desc`. Set `wip: true` to mark it as in progress.
 
 ## Hosting
 
