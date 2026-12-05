@@ -19,7 +19,7 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 
 ## Adding a site
 
-Add an entry to the `sites` array in `index.html` with `name`, `short` (initials), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
+Add an entry to the `sites` array in `index.html` with `name`, `short` (initials, shown when there is no logo), `logo` (Discord server icon URL, optional), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
 
 ## Hosting
 

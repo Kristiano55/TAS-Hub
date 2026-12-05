@@ -40,7 +40,9 @@ li.on .item::before{width:100%}
 kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--thin);border-radius:3px;padding:0 5px;color:var(--ink)}
 .sheet{grid-area:sheet;position:relative;overflow:hidden;background:var(--c);color:var(--on);transition:background-color .45s ease,color .45s ease;display:flex;flex-direction:column;padding:clamp(24px,4vw,56px);min-height:100svh;touch-action:pan-y}
 .glyph{position:absolute;right:-.06em;bottom:-.2em;font-weight:900;font-stretch:125%;font-size:clamp(220px,30vw,460px);line-height:.8;letter-spacing:-.05em;color:currentColor;opacity:.13;pointer-events:none;white-space:nowrap;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.glyph.out{transform:translateY(18%);opacity:0}
+.glyph.out,.logo.out{transform:translateY(18%);opacity:0}
+.logo{position:absolute;right:-8%;bottom:-14%;width:min(70%,520px);aspect-ratio:1;border-radius:50%;object-fit:cover;opacity:.28;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.logo[hidden]{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .ticks{display:flex;gap:6px}
 .tick{width:28px;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
@@ -93,6 +95,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--thin);border-radius:
   </nav>
   <section class="sheet" id="sheet" aria-live="polite">
     <div class="glyph" id="glyph" aria-hidden="true"></div>
+    <img class="logo out" id="logo" alt="" aria-hidden="true" hidden>
     <div class="top"><span id="count"></span><div class="ticks" id="ticks" role="group" aria-label="Go to site"></div></div>
     <div class="body" id="body"></div>
   </section>
@@ -100,21 +103,22 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--thin);border-radius:
 <script>
 {
 const sites=[
- {name:'TMTAS Exchange',short:'TX',url:'https://tmtas.exchange/',kind:'Records, events and tools',games:['TMNF','TMUF','TM2020'],c:'#1d3cff',on:'#fff',
+ {name:'TMTAS Exchange',short:'TX',url:'https://tmtas.exchange/',logo:'https://cdn.discordapp.com/icons/1305818812196589588/3fcd42f0f426e7271753a7fcf90a6eea.png?size=512',kind:'Records, events and tools',games:['TMNF','TMUF','TM2020'],c:'#1d3cff',on:'#fff',
   desc:'TAS records, replays and events, including the TAS World Cup and TAS of the Day, plus tools, an archive and an API.'},
- {name:'TMInterface',short:'TMI',url:'https://donadigo.com/tminterface/',kind:'Tool',games:['TMNF','TMUF'],c:'#111317',on:'#f2f2f2',
+ {name:'TMInterface',short:'TMI',url:'https://donadigo.com/tminterface/',logo:'https://cdn.discordapp.com/icons/847108820479770686/a_9487444ff917832a8bb82d83ddfcae7d.png?size=512',kind:'Tool',games:['TMNF','TMUF'],c:'#111317',on:'#f2f2f2',
   desc:'The tool used to make Trackmania TASes, by donadigo. Download, installation guide and documentation.'},
- {name:'SpeedTAS',short:'ST',url:'https://kristiano55.github.io/SpeedTAS/',kind:'Competition',games:['TMNF','TM2020'],c:'#e4002b',on:'#fff',
+ {name:'SpeedTAS',short:'ST',url:'https://kristiano55.github.io/SpeedTAS/',logo:'https://cdn.discordapp.com/icons/1255253099635933194/1b4ddb33c949ccac86804558399ef795.png?size=512',kind:'Competition',games:['TMNF','TM2020'],c:'#e4002b',on:'#fff',
   desc:'Standings, results, records and head-to-head stats for the one-hour TAS competition.'},
  {name:'Nadeo TAS',short:'NT',url:'https://kristiano55.github.io/NadeoTAS-Test/',kind:'Records · in progress',games:['TrackMania Original to TrackMania²'],c:'#ffb400',on:'#111',
   desc:'TAS records on official Nadeo tracks, compared with the best real-time runs.'},
- {name:'Kacky Reloaded Project',short:'KR',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',kind:'Records',games:['TM2020'],c:'#00a37a',on:'#04140f',
+ {name:'Kacky Reloaded Project',short:'KR',url:'https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats',logo:'https://cdn.discordapp.com/icons/861945271285973012/efe55df780b21bcd8864242757d5f200.png?size=512',kind:'Records',games:['TM2020'],c:'#00a37a',on:'#04140f',
   desc:'All 525 Kacky Reloaded maps (KR1 to KR7), with the human world record next to the best TAS.'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const host=u=>{const x=new URL(u);return x.host+x.pathname.replace(/\/$/,'')};
 const pad=n=>String(n).padStart(2,'0');
+const logo=$('logo');
 const root=document.documentElement,menu=$('menu'),sheet=$('sheet'),body=$('body'),glyph=$('glyph');
 let cur=-1,start=0;try{start=Math.min(sites.length-1,Math.max(0,+localStorage.getItem('tashub-sel')||0))}catch(e){}
 
@@ -134,8 +138,14 @@ const render=s=>{
  <button class="ghost" type="button" id="copy">Copy link</button>
  <div class="step"><button class="ghost" type="button" data-d="-1" aria-label="Previous site">↑</button><button class="ghost" type="button" data-d="1" aria-label="Next site">↓</button></div></div>`;
  body.classList.add('in');
- glyph.classList.add('out');
- setTimeout(()=>{glyph.textContent=s.short;glyph.classList.remove('out')},180);
+ glyph.classList.add('out');logo.classList.add('out');
+ setTimeout(()=>{
+  const showGlyph=()=>{logo.hidden=true;glyph.textContent=s.short;glyph.classList.remove('out')};
+  if(!s.logo){showGlyph();return}
+  logo.onload=()=>{if(sites[cur]===s){logo.hidden=false;requestAnimationFrame(()=>logo.classList.remove('out'))}};
+  logo.onerror=()=>{if(sites[cur]===s)showGlyph()};
+  glyph.textContent='';logo.src=s.logo;
+ },180);
 };
 const select=(i,focus)=>{
  i=(i+sites.length)%sites.length;
