@@ -9,13 +9,14 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 | ForeverTAS | https://github.com/Skycrafter-dev/ForeverTAS | Tool | https://discord.gg/Be8DEqdw7F |
 | TICK | https://tmtas.exchange/tas-tools | Tool | https://discord.gg/J7wxWBAzab |
 | SpeedTAS | https://kristiano55.github.io/SpeedTAS/ | Competition | https://discord.gg/CCPP9FRHdx |
-| Nadeo TAS (in progress) | https://kristiano55.github.io/NadeoTAS-Test/ | Records | none |
+| Nadeo TAS (in progress) | https://kristiano55.github.io/NadeoTAS-Test/ | Records | https://discord.gg/tD4rarRYpj (TMInterface) |
+| TASmania | https://discord.gg/QJApGav5pN | Competition | same |
 | Kacky Reloaded Project | https://kristiano55.github.io/Kacky-Reloaded-Project/?view=stats | Records | https://discord.gg/VQ8gWQsDye |
 
 ## Use
 
 - Sites are grouped into Records and events, Tools and Competitions. Each row shows the community's Discord icon and the games it covers.
-- Hover a row, or use the arrow keys or `1`–`7`. The coloured panel on the right stays on screen and shows the selected site.
+- Hover a row, or use the arrow keys or `1`–`8`. The coloured panel on the right stays on screen and shows the selected site.
 - Click a row or press `Enter` to open the site. `D` opens its Discord, `C` copies the link.
 - On phones, tap a row to show it in the panel, or swipe the panel left and right.
 
