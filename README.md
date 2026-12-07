@@ -19,6 +19,7 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 - Hover a row, or use the arrow keys or `1`–`8`. The coloured panel on the right stays on screen and shows the selected site.
 - Click a row or press `Enter` to open the site. `D` opens its Discord, `C` copies the link.
 - On phones, tap a row to show it in the panel, or swipe the panel left and right.
+- Each site has its own link, e.g. `#speedtas` or `#tmtas-exchange`, so you can share a direct link to it.
 
 ## Adding a site
 
