@@ -21,9 +21,13 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 - On phones, tap a row to show it in the panel, or swipe the panel left and right.
 - Each site has its own link, e.g. `#speedtas` or `#tmtas-exchange`, so you can share a direct link to it.
 
+## ForeverTAS condition helper
+
+`forevertas/conditions/` turns a plain-words request into ForeverTAS conditions with Claude and checks every line against the [condition reference](https://github.com/Skycrafter-dev/ForeverTAS/blob/main/docs/CONDITIONS.md). It only writes simple conditions (speed, position, triggers, checkpoints, laps, inputs, wheels). It is opened from the ForeverTAS panel. Claude is called through the Cloudflare Worker in `worker/`; see `worker/README.md` to deploy it.
+
 ## Adding a site
 
-Add an entry to the `sites` array in `index.html` with `name`, `short` (initials, shown when there is no logo), `logo` (Discord server icon URL, optional), `discord` (invite code, optional), `group` (Records and events, Tools or Competitions), `gs` (short games label for the list, optional), `url`, `kind`, `games` (array), `desc`, and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
+Add an entry to the `sites` array in `index.html` with `name`, `short` (initials, shown when there is no logo), `logo` (Discord server icon URL, optional), `discord` (invite code, optional), `group` (Records and events, Tools or Competitions), `gs` (short games label for the list, optional), `url`, `kind`, `games` (array), `desc`, an optional `extra` button (`{label, href}`), and a colour pair `c` (background) / `on` (text). Set `wip: true` to mark it as in progress.
 
 ## Hosting
 

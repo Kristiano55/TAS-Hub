@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForeverTAS condition helper · Trackmania TAS hub</title>
+<meta name="description" content="Describe a ForeverTAS condition in plain words. Claude writes it, and every line is checked against the condition reference.">
+<meta name="theme-color" content="#5b2ee6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b2ee6'/%3E%3Cpath d='M9 8h14v4h-10v3h8v4h-8v6H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Same system as the hub: weights 400-600, 4px grid, 10px radius 48px buttons, one easing. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--soft:light-dark(#4a4a4a,#b8b8b8);--thin:light-dark(#e6e6e6,#262626);--well:light-dark(#f6f6f6,#161616);--c:#5b2ee6;--cl:light-dark(#5b2ee6,#a58bff);--ok:light-dark(#0a7d4b,#4cc38a);--bad:light-dark(#c4162a,#ff6b7a);--ease:cubic-bezier(.22,1,.36,1);--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+.band{background:var(--c);color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
+.band .wrap{padding-block:24px 40px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:14px}
+.crumb a{color:inherit;opacity:.85;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.crumb a:hover{opacity:1}
+h1{margin:16px 0 0;font-weight:600;font-stretch:112%;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-.03em}
+.lede{margin:12px 0 0;max-width:56ch;font-size:clamp(16px,1.4vw,18px);opacity:.92}
+main .wrap{padding-block:32px 48px;display:grid;gap:32px}
+label,.lbl{display:block;font-weight:500;margin-bottom:8px}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+textarea{width:100%;resize:vertical;border:1px solid var(--thin);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:12px 16px;transition:border-color .16s var(--ease)}
+textarea:focus{outline:none;border-color:var(--cl);box-shadow:0 0 0 1px var(--cl)}
+#ask{min-height:96px}
+#code{min-height:120px;font:14px/1.7 var(--mono);background:var(--well);white-space:pre;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.count{font:12px var(--mono);color:var(--mute);margin-left:auto}
+.count.over{color:var(--bad)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--c);color:#fff;font:600 16px Archivo,sans-serif;cursor:pointer;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:color-mix(in srgb,var(--c) 86%,#000)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.ghost{background:none;color:var(--ink);border:1px solid var(--thin);font-weight:500}
+.ghost:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.btn:focus-visible,.ex:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cl);outline-offset:2px}
+.exs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px;color:var(--mute)}
+.ex{border:0;background:none;padding:4px 0;color:var(--soft);font:inherit;text-decoration:underline;text-decoration-color:var(--thin);text-underline-offset:4px;cursor:pointer}
+.ex:hover{color:var(--ink);text-decoration-color:currentColor}
+.state{margin:0 0 12px;font-size:15px}
+.state.err{color:var(--bad)}
+.note{margin:12px 0 0;padding:12px 16px;border-left:2px solid var(--cl);background:var(--well);border-radius:0 10px 10px 0;font-size:15px}
+.checks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.checks li{display:grid;grid-template-columns:32px 20px minmax(0,1fr);gap:8px;align-items:baseline}
+.checks .n{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right}
+.checks .ok{color:var(--ok)}.checks .bad{color:var(--bad)}
+.checks code{font-family:var(--mono);font-size:13px}
+.checks .tr{color:var(--mute)}
+.loading{display:inline-block;width:48px;height:2px;background:linear-gradient(90deg,var(--cl) 40%,transparent 0) 0 0/96px 100%;animation:slide 1s linear infinite;vertical-align:middle;margin-left:8px}
+@keyframes slide{to{background-position:96px 0}}
+details{border-top:1px solid var(--thin);padding-top:16px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.ref{columns:2 260px;column-gap:32px;margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--soft)}
+.ref li{break-inside:avoid;margin-bottom:6px}
+.ref code{font-family:var(--mono);color:var(--ink)}
+.foot{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--thin);padding-top:16px}
+.foot a{color:inherit;text-underline-offset:3px}
+.foot a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../#forevertas">← TAS hub</a><span aria-hidden="true">/</span><span>ForeverTAS</span></nav>
+  <h1>Condition helper</h1>
+  <p class="lede">Say what has to be true, in plain words. Claude writes the ForeverTAS conditions, and each line is checked against the condition reference before you copy it.</p>
+</div></header>
+<main><div class="wrap">
+  <section aria-labelledby="ask-l">
+    <form id="form">
+      <label id="ask-l" for="ask">What should hold? <span class="hint">Simple conditions only: speed, position, triggers, checkpoints, laps, inputs, wheels.</span></label>
+      <textarea id="ask" maxlength="400" placeholder="e.g. faster than 300 km/h while inside box 1, and not sliding" required></textarea>
+      <div class="row">
+        <button class="btn" id="go" type="submit">Write conditions</button>
+        <span id="busy" hidden>Asking Claude<span class="loading" aria-hidden="true"></span></span>
+        <span class="count" id="count">0/400</span>
+      </div>
+    </form>
+    <div class="exs" id="exs"><span>Try:</span></div>
+  </section>
+
+  <section aria-labelledby="code-l">
+    <p class="state" id="state" role="status" aria-live="polite"></p>
+    <label id="code-l" for="code">Conditions <span class="hint">You can edit these. Every line is checked as you type.</span></label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="kmh(car.speed) > 300"></textarea>
+    <ul class="checks" id="checks" aria-label="Line checks"></ul>
+    <div class="note" id="note" hidden></div>
+    <div class="row"><button class="btn ghost" id="copy" type="button">Copy conditions</button></div>
+  </section>
+
+  <details>
+    <summary>Names and functions this helper uses</summary>
+    <ul class="ref" id="ref"></ul>
+    <p class="hint">Everything else in ForeverTAS, such as custom targets, the search clock and telemetry, is left to you. Read the full <a href="https://github.com/Skycrafter-dev/ForeverTAS/blob/main/docs/CONDITIONS.md" target="_blank" rel="noopener noreferrer">condition reference</a>.</p>
+  </details>
+
+  <footer class="foot"><span>Written by Claude, checked by this page. Test it in ForeverTAS before a long search.</span><span><a href="https://github.com/Skycrafter-dev/ForeverTAS" target="_blank" rel="noopener noreferrer">ForeverTAS</a> · <a href="https://github.com/Kristiano55/tas-hub" target="_blank" rel="noopener noreferrer">Source</a></span></footer>
+</div></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
