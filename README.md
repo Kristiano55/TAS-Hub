@@ -23,7 +23,9 @@ A plain directory of sites for Trackmania tool-assisted speedruns.
 
 ## ForeverTAS condition helper
 
-`forevertas/conditions/` turns a plain-words request into ForeverTAS conditions with Claude and checks every line against the [condition reference](https://github.com/Skycrafter-dev/ForeverTAS/blob/main/docs/CONDITIONS.md). It only writes simple conditions (speed, position, triggers, checkpoints, laps, inputs, wheels). It is opened from the ForeverTAS panel. Claude is called through the Cloudflare Worker in `worker/`; see `worker/README.md` to deploy it.
+A Claude artifact (https://claude.ai/artifact/CT1ddKhGZ7NRUZnvECifc3), opened from the ForeverTAS panel. You describe a condition in plain words, Claude writes ForeverTAS condition lines using the visitor's own Claude plan (no API key), and the page checks every line against the [condition reference](https://github.com/Skycrafter-dev/ForeverTAS/blob/main/docs/CONDITIONS.md). It only writes simple conditions (speed, position, triggers, checkpoints, laps, inputs, wheels; at most 4 lines).
+
+Source is in `forevertas/conditions/`: `catalog.js` (names, and which are in the simple set), `validate.js` (the checker), `prompt.js` (Claude's instructions), `app.js` and `index.html`. Outside claude.ai the page still works as a checker. Tests: `node --test forevertas/conditions/validate.test.mjs`. To update the artifact, republish those five files to it.
 
 ## Adding a site
 

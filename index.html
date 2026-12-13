@@ -117,7 +117,7 @@ const sites=[
   desc:'TAS records, replays and events, including the TAS World Cup and TAS of the Day, plus tools, an archive and an API.'},
  {name:'TMInterface',group:'Tools',short:'TMI',url:'https://donadigo.com/tminterface/',discord:'tD4rarRYpj',logo:'https://cdn.discordapp.com/icons/847108820479770686/a_9487444ff917832a8bb82d83ddfcae7d.png?size=512',kind:'Tool',games:['TMNF','TMUF'],c:'#111317',on:'#f2f2f2',
   desc:'The tool used to make Trackmania TASes, by donadigo. Download, installation guide and documentation.'},
- {name:'ForeverTAS',group:'Tools',short:'FT',url:'https://github.com/Skycrafter-dev/ForeverTAS',discord:'Be8DEqdw7F',extra:{label:'Condition helper',href:'forevertas/conditions/'},logo:'https://cdn.discordapp.com/icons/1529964179660869763/504fc7b5f1061380180e09ce1bf9dd28.png?size=512',kind:'Tool · alpha',games:['TMNF','TMUF'],c:'#5b2ee6',on:'#fff',
+ {name:'ForeverTAS',group:'Tools',short:'FT',url:'https://github.com/Skycrafter-dev/ForeverTAS',discord:'Be8DEqdw7F',extra:{label:'Condition helper',href:'https://claude.ai/artifact/CT1ddKhGZ7NRUZnvECifc3'},logo:'https://cdn.discordapp.com/icons/1529964179660869763/504fc7b5f1061380180e09ce1bf9dd28.png?size=512',kind:'Tool · alpha',games:['TMNF','TMUF'],c:'#5b2ee6',on:'#fff',
   desc:'A community TAS tool for TrackMania Forever, maintained by Skycrafter. Runs on Windows and Linux, with GPU-powered search.'},
  {name:'TICK',group:'Tools',short:'TK',url:'https://tmtas.exchange/tas-tools',discord:'J7wxWBAzab',logo:'https://cdn.discordapp.com/icons/1526680508421898310/1ffc680f0afb1a5b28f34b32cda4e288.png?size=512',kind:'Tool',games:['TM2020'],c:'#00b3d6',on:'#041418',
   desc:'A native TAS tool for Trackmania 2020 with save states, input editing, bruteforce and revision history. Downloads are on the TMTAS Exchange tools page.'},
@@ -162,7 +162,7 @@ const render=s=>{
  <ul class="games" aria-label="Games">${s.games.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
  <div class="acts"><a class="open" id="open" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.openLabel||'Open site')}${arrow}</a>
  ${s.discord?`<a class="ghost" id="dc" href="https://discord.gg/${esc(s.discord)}" target="_blank" rel="noopener noreferrer">${dcIcon}Join Discord</a>`:''}
- ${s.extra?`<a class="ghost" href="${esc(s.extra.href)}">${esc(s.extra.label)}</a>`:''}
+ ${s.extra?`<a class="ghost" href="${esc(s.extra.href)}" target="_blank" rel="noopener noreferrer">${esc(s.extra.label)}</a>`:''}
  <button class="link" type="button" id="copy">Copy link</button></div>`;
  const lg=body.querySelector('img.logo');
  if(lg)lg.addEventListener('error',()=>{const f=document.createElement('span');f.className='logo ini';f.setAttribute('aria-hidden','true');f.textContent=s.short;lg.replaceWith(f)});

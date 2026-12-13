@@ -1,9 +1,13 @@
 import { validate } from './validate.js';
-import { SIMPLE_SYMBOLS, FUNCTIONS } from './catalog.js';
+import { SIMPLE_SYMBOLS, FUNCTIONS, MAX_LINES } from './catalog.js';
+import { SYSTEM } from './prompt.js';
 
-// The Cloudflare Worker in /worker. Set this to its URL after `wrangler deploy`.
-const HELPER_URL = new URLSearchParams(location.search).get('helper')
-  || 'https://forevertas-conditions.REPLACE-ME.workers.dev';
+// Claude is reached through the artifact's `sample` capability, so each visitor
+// uses their own Claude plan. Outside claude.ai it is missing and only the checker works.
+let sample = null;
+const ready = new Promise(r => setTimeout(r, 0))
+  .then(() => window.claude?.use ? window.claude.use('sample') : null)
+  .then(s => { sample = s; return s; }, () => null);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -55,6 +59,19 @@ function check() {
 }
 $('code').addEventListener('input', () => { check(); state(''); });
 
+async function askClaude(s, messages) {
+  const { text } = await s(messages, { cache: false });
+  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  let data;
+  try { data = JSON.parse(json); } catch { throw new Error('Claude answered in an unexpected way. Try again.'); }
+  if (!['ok', 'too_complex', 'unclear'].includes(data.status) || !Array.isArray(data.lines))
+    throw new Error('Claude answered in an unexpected way. Try again.');
+  data.lines = data.lines.filter(l => l && typeof l.code === 'string')
+    .map(l => ({ code: l.code.trim(), meaning: String(l.meaning || '') }));
+  data.note = typeof data.note === 'string' ? data.note : '';
+  return data;
+}
+
 function state(text, err) {
   $('state').textContent = text;
   $('state').classList.toggle('err', !!err);
@@ -66,13 +83,19 @@ $('form').addEventListener('submit', async e => {
   if (!request) return;
   $('go').disabled = true; $('busy').hidden = false; state('');
   try {
-    const res = await fetch(HELPER_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ request }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `The helper answered ${res.status}.`);
+    const s = sample || await ready;
+    if (!s) throw new Error('Writing conditions needs Claude: open this page on claude.ai. The checker below still works.');
+    const messages = [{ role: 'user', content: `${SYSTEM}\n\nRequest:\n${request}` }];
+    let data = await askClaude(s, messages);
+    let r = data.status === 'ok' ? validate(data.lines.map(l => l.code)) : null;
+    if (r && !r.ok) {
+      // One repair round: hand the checker's messages back to Claude.
+      const problems = r.tooMany ? `Use at most ${MAX_LINES} lines.`
+        : r.lines.filter(l => l.error).map(l => `"${l.text}": column ${l.error.col}, ${l.error.message}`).join('\n') || 'No usable lines.';
+      messages.push({ role: 'assistant', content: JSON.stringify(data) });
+      messages.push({ role: 'user', content: `The ForeverTAS checker rejected this:\n${problems}\nFix it, or answer too_complex if it can't be done with the allowed names. Answer with only the JSON object.` });
+      data = await askClaude(s, messages);
+    }
     $('note').hidden = !data.note;
     $('note').textContent = data.note || '';
     if (data.status !== 'ok') {
@@ -82,10 +105,13 @@ $('form').addEventListener('submit', async e => {
     meanings.clear();
     for (const l of data.lines) meanings.set(l.code.trim(), l.meaning);
     $('code').value = data.lines.map(l => l.code).join('\n');
-    const r = check();
+    r = check();
     state(r.ok ? `${data.lines.length} line${data.lines.length > 1 ? 's' : ''}, all valid.` : 'Some lines did not pass the check. Fix them below or ask again.', !r.ok);
   } catch (err) {
-    state(err instanceof TypeError ? 'Could not reach the helper. Check your connection and try again.' : err.message, true);
+    const msg = err?.code === 'rate_limited' ? 'Claude is busy or your usage limit is reached. Try again later.'
+      : err?.code === 'not_granted' ? 'Claude access was not allowed for this page.'
+      : err?.message || 'Something went wrong. Try again.';
+    state(msg, true);
   } finally {
     $('go').disabled = false; $('busy').hidden = true;
   }
@@ -100,3 +126,4 @@ $('copy').addEventListener('click', async () => {
 
 count();
 check();
+ready.then(s => { if (!s) state('Open this page on claude.ai to have Claude write conditions. The checker works anywhere.'); });
